@@ -73,6 +73,47 @@ class SandboxTests(unittest.TestCase):
             with self.assertRaisesRegex(sandbox.SandboxError, "blocked"):
                 sandbox.run_toy(s, {})
 
+    def test_scratch_isolated_and_env_minimal(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = self._toy(d, "env.py", "import os,json;open('f','w').write('x');print(json.dumps({'tmp':os.environ['TMPDIR'],'cwd':os.getcwd(),'keys':sorted(os.environ)}))")
+            r = sandbox.run_toy(s, {})
+            self.assertEqual(r["tmp"], r["cwd"]); self.assertIn("referee-", r["cwd"])
+            self.assertEqual([k for k in r["keys"] if k != "LC_CTYPE"], ["HOME", "PYTHONHASHSEED", "TMPDIR"])
+            self.assertFalse(Path(r["cwd"]).exists())  # cleaned up
+
+    def test_timeout_kills_process_tree(self):
+        import os, time, signal
+        with tempfile.TemporaryDirectory() as d:
+            pidf = Path(d) / "pid"
+            src = ("import ctypes,os,time\n"
+                   "pid=os.fork() if hasattr(os,'fork') else 0\n")
+            # bootstrap blocks os.fork, so grab the real one via ctypes (shows the in-process block is not the guarantee)
+            src = ("import ctypes,time\n"
+                   "libc=ctypes.CDLL(None)\n"
+                   "pid=libc.fork()\n"
+                   f"if pid==0:\n open({str(pidf)!r},'w').write(str(libc.getpid()));time.sleep(60)\n"
+                   "else: time.sleep(60)\n")
+            s = self._toy(d, "tree.py", src)
+            with self.assertRaisesRegex(sandbox.SandboxError, "timeout"):
+                sandbox.run_toy(s, {}, timeout=1.5)
+            time.sleep(0.3)
+            if pidf.exists():
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(int(pidf.read_text()), 0)
+
+    def test_output_flood_capped(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = self._toy(d, "flood.py", "import sys\nfor _ in range(200000): sys.stdout.write('x'*100+'\\n')")
+            with self.assertRaises(sandbox.SandboxError):
+                sandbox.run_toy(s, {}, timeout=10)
+
+    def test_network_namespace_when_available(self):
+        if not sandbox.netns_available():
+            self.skipTest("unshare -rn not available")
+        with tempfile.TemporaryDirectory() as d:
+            s = self._toy(d, "ifs.py", "import json;print(json.dumps({'ifs':sorted(l.split(':')[0].strip() for l in open('/proc/net/dev').read().splitlines()[2:])}))")
+            self.assertEqual(sandbox.run_toy(s, {})["ifs"], ["lo"])
+
     def test_path_escape_rejected(self):
         with self.assertRaises(sandbox.SandboxError):
             sandbox.resolve_toy("../referee/table.py")
