@@ -25,3 +25,10 @@ python3 tools/export_web_data.py        # runs the engine over a budget sweep ->
 python3 -m http.server -d apps/web 8000 # open http://127.0.0.1:8000  (deep link: #budget=60)
 ```
 Courtroom (Paper A vs B), filterable difference table, budget slider with a plan, effect chart with 95% intervals, and a verdict panel. Below the minimum budget it shows "too expensive to settle"; differences the toy can't reproduce or the budget can't afford are flagged untested.
+
+## Paper-text front-end (rule-based)
+```
+python3 -m referee extract examples/papers/paper_a.txt examples/papers/paper_b.txt --out table.json
+python3 -m referee run table.json
+```
+Regex extraction of each paper's claim sentence and the toy's parameters (metric, training size, label noise, minority rate) plus "pretrained on X" (reported as unreproducible). Every value keeps its evidence sentence (`--json`). If a claim or parameter is missing, stated twice with different values, or the papers don't differ, it **abstains** (exit 3, no table written) — it never fills defaults.

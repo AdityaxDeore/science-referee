@@ -1,0 +1,1 @@
+Our results show that midpoint thresholding is worse than prior-aware thresholding. We train on 100 training examples, where 10% of the training labels are flipped. The minority class rate is 10%. We report accuracy. The encoder is pretrained on corpus-2, then frozen.

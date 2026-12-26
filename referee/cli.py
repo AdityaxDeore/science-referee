@@ -6,6 +6,7 @@ from .table import load, TableError
 from .designer import design
 from .pipeline import run_all
 from .sandbox import SandboxError
+from . import extract as ext
 
 DEMO = Path(__file__).resolve().parent.parent / "examples" / "disagreement.json"
 
@@ -41,9 +42,34 @@ def main(argv=None) -> int:
         if name == "run":
             s.add_argument("--timeout", type=float, default=10.0)
             s.add_argument("--json", action="store_true")
+    e = sub.add_parser("extract", help="draft a table from two method texts (abstains rather than guesses)")
+    e.add_argument("paper_a"); e.add_argument("paper_b")
+    e.add_argument("--budget", type=float, default=100.0)
+    e.add_argument("--out", help="write the extracted table JSON here (only if status ok)")
+    e.add_argument("--json", action="store_true")
     d = sub.add_parser("demo")
     d.add_argument("--budget", type=float)
     a = ap.parse_args(argv)
+    if a.cmd == "extract":
+        try:
+            ra, rb = (Path(p).read_text(encoding="utf-8") for p in (a.paper_a, a.paper_b))
+        except OSError as err:
+            print(f"error: {err}", file=sys.stderr); return 2
+        x = ext.extract(ra, rb, a.budget)
+        if x.status == "ok" and a.out:
+            Path(a.out).write_text(json.dumps(x.table, indent=2) + "\n", encoding="utf-8")
+        if a.json:
+            print(ext.to_json(x))
+        else:
+            print(f"status: {x.status}")
+            for k in "AB":
+                print(f"  claim {k}: {x.claims.get(k, '—')}")
+                print(f"  config {k}: { {c: v for c, v in x.configs[k].items()} }")
+            for d_ in x.differences:
+                print(f"  diff {d_['id']}: {d_['a']!r} vs {d_['b']!r}  param={d_['param']}")
+            for r in x.abstained:
+                print(f"  ABSTAIN: {r}")
+        return 0 if x.status == "ok" else 3
     try:
         t = load(str(DEMO if a.cmd == "demo" else a.table))
         if a.cmd == "ingest":
