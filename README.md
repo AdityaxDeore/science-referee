@@ -16,3 +16,10 @@ python3 -m unittest discover -s tests
 Demo: paper A (balanced accuracy) says midpoint thresholding beats prior-aware thresholding; paper B (accuracy) says the opposite. Only flipping the metric reproduces the sign change (~80% of the gap); training size and label noise don't. The unreproducible "pretraining corpus" difference is reported as untested.
 
 Table format: see `examples/disagreement.json`. Toys: `toys/*.py` read JSON params on stdin, print `{"effect": ...}`. Design notes: `docs/PLAN.md`.
+
+## Web view (static, no build)
+```
+python3 tools/export_web_data.py        # runs the engine over a budget sweep -> apps/web/data.js
+python3 -m http.server -d apps/web 8000 # open http://127.0.0.1:8000  (deep link: #budget=60)
+```
+Courtroom (Paper A vs B), filterable difference table, budget slider with a plan, effect chart with 95% intervals, and a verdict panel. Below the minimum budget it shows "too expensive to settle"; differences the toy can't reproduce or the budget can't afford are flagged untested.
