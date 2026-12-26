@@ -17,7 +17,11 @@
 - t-intervals assume roughly normal paired differences.
 
 ## Next
-- Pairwise-flip designer for `unexplained`/`ambiguous` outcomes.
-- Adaptive seed counts (stop when CI is decisive) to save budget.
 - More toys + a table-extraction front-end (paper text → table), still offline.
 - Sequential ablation order (leave-one-out from B as a second view).
+
+## Adaptive seeds + pairwise flips (implemented)
+- Every run starts at `min_seeds` (table field, default min(6, seeds)); `seeds` is the cap. The designer picks references and single flips by their guaranteed first-stage cost, so more ablations fit a small budget.
+- `referee/adaptive.py`: a run grows by 4 seeds only while undecided (`statistician.decided`: CI of per-seed q = gap-normalised shift minus 50% excludes 0). Ablations don't grow until the A/B gap itself excludes 0. A batch runs only if it fits the budget, so spend <= budget always.
+- Phase 2 (`designer.design_pairs`): if the verdict is `ambiguous` (pairs among the competing flips only), `unexplained`, or `too_expensive` with no hit, flip two differences at once with leftover budget. Phase 1 growth leaves room for the two cheapest pairs. Exactly one pair explains >=50% -> new verdict `interaction` (`culprit` stays null, `interaction=[a,b]`). Pairs that don't fit are reported ("not affordable").
+- Caveat: repeated looks at a 95% interval inflate false-stop rates a little (<=5 looks per run); the cap bounds it.

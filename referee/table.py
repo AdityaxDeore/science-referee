@@ -38,6 +38,7 @@ class Table:
     base_run_cost: float
     papers: dict           # {"A": Paper, "B": Paper}
     differences: list = field(default_factory=list)
+    min_seeds: int = 2     # first stage of adaptive seeding; `seeds` is the cap
 
 
 def _req(d: dict, key: str, where: str):
@@ -86,9 +87,12 @@ def parse(obj: dict) -> Table:
     seeds = int(obj.get("seeds", 20))
     if seeds < 2:
         raise TableError("seeds must be >= 2 (need uncertainty)")
+    min_seeds = int(obj.get("min_seeds", min(6, seeds)))
+    if not 2 <= min_seeds <= seeds:
+        raise TableError("min_seeds must be between 2 and seeds")
     return Table(str(obj.get("title", "untitled")), str(_req(obj, "toy", "table")),
                  float(_req(obj, "budget", "table")), seeds,
-                 float(obj.get("base_run_cost", 1)), papers, diffs)
+                 float(obj.get("base_run_cost", 1)), papers, diffs, min_seeds)
 
 
 def load(path: str) -> Table:

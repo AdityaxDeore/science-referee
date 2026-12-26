@@ -43,6 +43,25 @@ def paired(a: list[float], b: list[float]) -> Est:
     return estimate([y - x for x, y in zip(a, b)])
 
 
+def decided(A: list, B: list, xs: list, explain_frac: float = 0.5) -> bool:
+    """Is one ablation's 'does it explain the gap?' answer already clear? (sequential stop rule)
+
+    Per-seed q = sign(gap) * ((x - a) - explain_frac * (b - a)); q > 0 <=> explains enough.
+    Decided when the CI of mean(q) excludes 0 (and, on the 'explains' side, the shift itself
+    excludes 0 in the gap's direction, matching judge()).
+    """
+    n = len(xs)
+    gap = paired(A[:n], B[:n]).mean
+    sg = 1.0 if gap >= 0 else -1.0
+    q = estimate([sg * ((x - a) - explain_frac * (b - a)) for a, b, x in zip(A, B, xs)])
+    if q.hi < 0:
+        return True
+    if q.lo > 0:
+        sh = paired(A[:n], xs)
+        return sh.excludes_zero() and sh.mean * gap > 0
+    return False
+
+
 @dataclass
 class Verdict:
     kind: str                 # settled | ambiguous | unexplained | too_expensive | not_reproduced
@@ -53,10 +72,13 @@ class Verdict:
     ablations: list = field(default_factory=list)   # (diff id, shift Est, fraction of gap explained)
     culprit: str | None = None
     untested: list = field(default_factory=list)
+    pairs: list = field(default_factory=list)       # (a+b id, shift Est, fraction of gap) pairwise flips
+    hits: list = field(default_factory=list)        # single flips that each explain the gap
+    interaction: list | None = None                 # [a, b] when only the pair explains the gap
 
 
 def judge(results: dict, skipped: list, plan_status: str = "ok", plan_note: str = "",
-          explain_frac: float = 0.5) -> Verdict:
+          explain_frac: float = 0.5, pair_note: str = "") -> Verdict:
     """results: label -> per-seed effects (aligned). skipped: [(diff id, reason)]."""
     if plan_status == "too_expensive":
         return Verdict("too_expensive", f"Too expensive to settle: {plan_note}.",
@@ -69,34 +91,49 @@ def judge(results: dict, skipped: list, plan_status: str = "ok", plan_note: str 
         v.summary = (f"The disagreement did not reproduce in the toy: effect(B) - effect(A) = {gap} "
                      "includes 0. Nothing to explain.")
         return v
-    hits = []
+    hits, pair_hits = [], []
     for label, xs in results.items():
         if not label.startswith("ablate:"):
             continue
-        shift = paired(A, xs)
+        did = label[7:]
+        shift = paired(A[:len(xs)], xs)
         frac = shift.mean / gap.mean
-        v.ablations.append((label[7:], shift, frac))
-        same_sign = shift.mean * gap.mean > 0
-        if shift.excludes_zero() and same_sign and frac >= explain_frac:
-            hits.append((label[7:], shift, frac))
+        is_pair = "+" in did
+        (v.pairs if is_pair else v.ablations).append((did, shift, frac))
+        if shift.excludes_zero() and shift.mean * gap.mean > 0 and frac >= explain_frac:
+            (pair_hits if is_pair else hits).append((did, shift, frac))
     base = f"Reference effects: A {eA}, B {eB}; gap {gap}."
+    caveat = f" Caveat: untested differences: {', '.join(v.untested)}." if v.untested else ""
+    tail = (" " + pair_note) if pair_note else ""
+    ptxt = "; ".join(f"{i} explains {f:.0%}" for i, _, f in v.pairs)
     if len(hits) == 1:
         d, s, f = hits[0]
         v.kind, v.culprit = "settled", d
         v.summary = (f"Settled: flipping only '{d}' moves the effect by {s}, "
-                     f"about {f:.0%} of the gap. {base}")
-        if v.untested:
-            v.summary += f" Caveat: untested differences: {', '.join(v.untested)}."
+                     f"about {f:.0%} of the gap. {base}{caveat}")
     elif len(hits) > 1:
         v.kind = "ambiguous"
         v.summary = (f"Several single differences each explain >= {explain_frac:.0%} of the gap "
-                     f"({', '.join(h[0] for h in hits)}); they are confounded or interacting. {base}")
+                     f"({', '.join(h[0] for h in hits)}); they are confounded or interacting. "
+                     + (f"Pairwise flips: {ptxt}. " if ptxt else "") + base + tail)
+    elif len(pair_hits) == 1:
+        d, s, f = pair_hits[0]
+        v.kind, v.interaction = "interaction", d.split("+")
+        v.summary = (f"Interaction: no single flip explains the gap, but flipping '{d}' together moves the "
+                     f"effect by {s}, about {f:.0%} of the gap. {base}{caveat}")
+    elif len(pair_hits) > 1:
+        v.kind = "ambiguous"
+        v.summary = (f"No single flip explains the gap, but several pairs do ({ptxt}); the cause is "
+                     f"a larger interaction or shared member. {base}{caveat}")
     elif v.untested:
         v.kind = "too_expensive"
         v.summary = (f"Too expensive to settle: no tested single difference explains the gap, and "
-                     f"untested ones remain ({'; '.join(f'{i}: {r}' for i, r in skipped)}). {base}")
+                     f"untested ones remain ({'; '.join(f'{i}: {r}' for i, r in skipped)}). "
+                     + (f"Pairwise flips tried: {ptxt}. " if ptxt else "") + base + tail)
     else:
         v.kind = "unexplained"
         v.summary = ("No single difference explains the gap; likely an interaction. "
-                     f"Next test: pairwise flips. {base}")
+                     + (f"Pairwise flips tried, none explains it ({ptxt}). " if ptxt else "")
+                     + base + (tail or " Pairwise flips were not run."))
+    v.hits = [h[0] for h in hits]
     return v

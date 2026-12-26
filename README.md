@@ -13,7 +13,9 @@ python3 -m referee run examples/disagreement.json --json
 python3 -m unittest discover -s tests
 ```
 
-Demo: paper A (balanced accuracy) says midpoint thresholding beats prior-aware thresholding; paper B (accuracy) says the opposite. Only flipping the metric reproduces the sign change (~80% of the gap); training size and label noise don't. The unreproducible "pretraining corpus" difference is reported as untested.
+Demo: paper A (balanced accuracy) says midpoint thresholding beats prior-aware thresholding; paper B (accuracy) says the opposite. Only flipping the metric reproduces the sign change (~75% of the gap); training size and label noise don't. The unreproducible "pretraining corpus" difference is reported as untested.
+
+Runs are adaptive: each starts at `min_seeds` and adds seeds only while its answer is undecided (cap = `seeds`). If single flips come back ambiguous/unexplained, leftover budget goes to pairwise flips (verdict `interaction`).
 
 Table format: see `examples/disagreement.json`. Toys: `toys/*.py` read JSON params on stdin, print `{"effect": ...}`. Design notes: `docs/PLAN.md`.
 

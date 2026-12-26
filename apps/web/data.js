@@ -71,7 +71,7 @@ window.REFEREE_DATA = {
   "0": {
    "budget": 0,
    "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 0; no ablation can be interpreted without the A and B reference runs",
+   "note": "reproducing both papers needs at least 18 (6 seeds each) but budget is 0; no ablation can be interpreted without the A and B reference runs",
    "spent": 0.0,
    "runs": [],
    "skipped": [
@@ -92,9 +92,10 @@ window.REFEREE_DATA = {
      "reason": "no budget left after reference runs"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 0; no ablation can be interpreted without the A and B reference runs.",
+    "summary": "Too expensive to settle: reproducing both papers needs at least 18 (6 seeds each) but budget is 0; no ablation can be interpreted without the A and B reference runs.",
     "culprit": null,
     "untested": [
      "metric",
@@ -102,16 +103,18 @@ window.REFEREE_DATA = {
      "label_noise",
      "pretraining"
     ],
+    "interaction": null,
     "effectA": null,
     "effectB": null,
     "gap": null,
-    "ablations": []
+    "ablations": [],
+    "pairs": []
    }
   },
   "5": {
    "budget": 5,
    "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 5; no ablation can be interpreted without the A and B reference runs",
+   "note": "reproducing both papers needs at least 18 (6 seeds each) but budget is 5; no ablation can be interpreted without the A and B reference runs",
    "spent": 0.0,
    "runs": [],
    "skipped": [
@@ -132,9 +135,10 @@ window.REFEREE_DATA = {
      "reason": "no budget left after reference runs"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 5; no ablation can be interpreted without the A and B reference runs.",
+    "summary": "Too expensive to settle: reproducing both papers needs at least 18 (6 seeds each) but budget is 5; no ablation can be interpreted without the A and B reference runs.",
     "culprit": null,
     "untested": [
      "metric",
@@ -142,16 +146,18 @@ window.REFEREE_DATA = {
      "label_noise",
      "pretraining"
     ],
+    "interaction": null,
     "effectA": null,
     "effectB": null,
     "gap": null,
-    "ablations": []
+    "ablations": [],
+    "pairs": []
    }
   },
   "10": {
    "budget": 10,
    "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 10; no ablation can be interpreted without the A and B reference runs",
+   "note": "reproducing both papers needs at least 18 (6 seeds each) but budget is 10; no ablation can be interpreted without the A and B reference runs",
    "spent": 0.0,
    "runs": [],
    "skipped": [
@@ -172,9 +178,10 @@ window.REFEREE_DATA = {
      "reason": "no budget left after reference runs"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 10; no ablation can be interpreted without the A and B reference runs.",
+    "summary": "Too expensive to settle: reproducing both papers needs at least 18 (6 seeds each) but budget is 10; no ablation can be interpreted without the A and B reference runs.",
     "culprit": null,
     "untested": [
      "metric",
@@ -182,16 +189,18 @@ window.REFEREE_DATA = {
      "label_noise",
      "pretraining"
     ],
+    "interaction": null,
     "effectA": null,
     "effectB": null,
     "gap": null,
-    "ablations": []
+    "ablations": [],
+    "pairs": []
    }
   },
   "15": {
    "budget": 15,
    "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 15; no ablation can be interpreted without the A and B reference runs",
+   "note": "reproducing both papers needs at least 18 (6 seeds each) but budget is 15; no ablation can be interpreted without the A and B reference runs",
    "spent": 0.0,
    "runs": [],
    "skipped": [
@@ -212,9 +221,10 @@ window.REFEREE_DATA = {
      "reason": "no budget left after reference runs"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 15; no ablation can be interpreted without the A and B reference runs.",
+    "summary": "Too expensive to settle: reproducing both papers needs at least 18 (6 seeds each) but budget is 15; no ablation can be interpreted without the A and B reference runs.",
     "culprit": null,
     "untested": [
      "metric",
@@ -222,342 +232,981 @@ window.REFEREE_DATA = {
      "label_noise",
      "pretraining"
     ],
+    "interaction": null,
     "effectA": null,
     "effectB": null,
     "gap": null,
-    "ablations": []
+    "ablations": [],
+    "pairs": []
    }
   },
   "20": {
    "budget": 20,
-   "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 20; no ablation can be interpreted without the A and B reference runs",
-   "spent": 0.0,
-   "runs": [],
-   "skipped": [
+   "status": "ok",
+   "note": "",
+   "spent": 18.0,
+   "runs": [
     {
-     "id": "metric",
-     "reason": "no budget left after reference runs"
+     "label": "A",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
     },
     {
-     "id": "train_size",
-     "reason": "no budget left after reference runs"
+     "label": "B",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    }
+   ],
+   "skipped": [
+    {
+     "id": "pretraining",
+     "reason": "cannot be reproduced by the offline toy (no param)"
+    },
+    {
+     "id": "metric",
+     "reason": "cost 6 (6 seeds) exceeds remaining budget 2"
     },
     {
      "id": "label_noise",
-     "reason": "no budget left after reference runs"
+     "reason": "cost 6 (6 seeds) exceeds remaining budget 2"
     },
     {
-     "id": "pretraining",
-     "reason": "no budget left after reference runs"
+     "id": "train_size",
+     "reason": "cost 12 (6 seeds) exceeds remaining budget 2"
+    }
+   ],
+   "pairSkipped": [
+    {
+     "id": "metric+label_noise",
+     "reason": "cost 6 (6 seeds) exceeds remaining budget 2"
+    },
+    {
+     "id": "metric+train_size",
+     "reason": "cost 12 (6 seeds) exceeds remaining budget 2"
+    },
+    {
+     "id": "train_size+label_noise",
+     "reason": "cost 12 (6 seeds) exceeds remaining budget 2"
     }
    ],
    "verdict": {
     "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 20; no ablation can be interpreted without the A and B reference runs.",
+    "summary": "Too expensive to settle: no tested single difference explains the gap, and untested ones remain (pretraining: cannot be reproduced by the offline toy (no param); metric: cost 6 (6 seeds) exceeds remaining budget 2; label_noise: cost 6 (6 seeds) exceeds remaining budget 2; train_size: cost 12 (6 seeds) exceeds remaining budget 2). Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Pairwise flips were needed but not affordable (budget left 2).",
     "culprit": null,
     "untested": [
+     "pretraining",
      "metric",
-     "train_size",
      "label_noise",
-     "pretraining"
+     "train_size"
     ],
-    "effectA": null,
-    "effectB": null,
-    "gap": null,
-    "ablations": []
+    "interaction": null,
+    "effectA": {
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
+    },
+    "effectB": {
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
+    },
+    "gap": {
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
+    },
+    "ablations": [],
+    "pairs": []
    }
   },
   "25": {
    "budget": 25,
-   "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 25; no ablation can be interpreted without the A and B reference runs",
-   "spent": 0.0,
-   "runs": [],
-   "skipped": [
+   "status": "ok",
+   "note": "",
+   "spent": 24.0,
+   "runs": [
     {
-     "id": "metric",
-     "reason": "no budget left after reference runs"
+     "label": "A",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
     },
     {
-     "id": "train_size",
-     "reason": "no budget left after reference runs"
+     "label": "B",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    }
+   ],
+   "skipped": [
+    {
+     "id": "pretraining",
+     "reason": "cannot be reproduced by the offline toy (no param)"
     },
     {
      "id": "label_noise",
-     "reason": "no budget left after reference runs"
+     "reason": "cost 6 (6 seeds) exceeds remaining budget 1"
     },
     {
-     "id": "pretraining",
-     "reason": "no budget left after reference runs"
+     "id": "train_size",
+     "reason": "cost 12 (6 seeds) exceeds remaining budget 1"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 25; no ablation can be interpreted without the A and B reference runs.",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining, label_noise, train_size.",
+    "culprit": "metric",
     "untested": [
-     "metric",
-     "train_size",
+     "pretraining",
      "label_noise",
-     "pretraining"
+     "train_size"
     ],
-    "effectA": null,
-    "effectB": null,
-    "gap": null,
-    "ablations": []
+    "interaction": null,
+    "effectA": {
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
+    },
+    "effectB": {
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
+    },
+    "gap": {
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
+    },
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     }
+    ],
+    "pairs": []
    }
   },
   "30": {
    "budget": 30,
-   "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 30; no ablation can be interpreted without the A and B reference runs",
-   "spent": 0.0,
-   "runs": [],
+   "status": "ok",
+   "note": "",
+   "spent": 30.0,
+   "runs": [
+    {
+     "label": "A",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "B",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    }
+   ],
    "skipped": [
     {
-     "id": "metric",
-     "reason": "no budget left after reference runs"
+     "id": "pretraining",
+     "reason": "cannot be reproduced by the offline toy (no param)"
     },
     {
      "id": "train_size",
-     "reason": "no budget left after reference runs"
-    },
-    {
-     "id": "label_noise",
-     "reason": "no budget left after reference runs"
-    },
-    {
-     "id": "pretraining",
-     "reason": "no budget left after reference runs"
+     "reason": "cost 12 (6 seeds) exceeds remaining budget 0"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 30; no ablation can be interpreted without the A and B reference runs.",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining, train_size.",
+    "culprit": "metric",
     "untested": [
-     "metric",
-     "train_size",
-     "label_noise",
-     "pretraining"
+     "pretraining",
+     "train_size"
     ],
-    "effectA": null,
-    "effectB": null,
-    "gap": null,
-    "ablations": []
+    "interaction": null,
+    "effectA": {
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
+    },
+    "effectB": {
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
+    },
+    "gap": {
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
+    },
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     }
+    ],
+    "pairs": []
    }
   },
   "35": {
    "budget": 35,
-   "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 35; no ablation can be interpreted without the A and B reference runs",
-   "spent": 0.0,
-   "runs": [],
+   "status": "ok",
+   "note": "",
+   "spent": 30.0,
+   "runs": [
+    {
+     "label": "A",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "B",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    }
+   ],
    "skipped": [
     {
-     "id": "metric",
-     "reason": "no budget left after reference runs"
+     "id": "pretraining",
+     "reason": "cannot be reproduced by the offline toy (no param)"
     },
     {
      "id": "train_size",
-     "reason": "no budget left after reference runs"
-    },
-    {
-     "id": "label_noise",
-     "reason": "no budget left after reference runs"
-    },
-    {
-     "id": "pretraining",
-     "reason": "no budget left after reference runs"
+     "reason": "cost 12 (6 seeds) exceeds remaining budget 5"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 35; no ablation can be interpreted without the A and B reference runs.",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining, train_size.",
+    "culprit": "metric",
     "untested": [
-     "metric",
-     "train_size",
-     "label_noise",
-     "pretraining"
+     "pretraining",
+     "train_size"
     ],
-    "effectA": null,
-    "effectB": null,
-    "gap": null,
-    "ablations": []
+    "interaction": null,
+    "effectA": {
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
+    },
+    "effectB": {
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
+    },
+    "gap": {
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
+    },
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     }
+    ],
+    "pairs": []
    }
   },
   "40": {
    "budget": 40,
-   "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 40; no ablation can be interpreted without the A and B reference runs",
-   "spent": 0.0,
-   "runs": [],
+   "status": "ok",
+   "note": "",
+   "spent": 30.0,
+   "runs": [
+    {
+     "label": "A",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "B",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    }
+   ],
    "skipped": [
     {
-     "id": "metric",
-     "reason": "no budget left after reference runs"
+     "id": "pretraining",
+     "reason": "cannot be reproduced by the offline toy (no param)"
     },
     {
      "id": "train_size",
-     "reason": "no budget left after reference runs"
-    },
-    {
-     "id": "label_noise",
-     "reason": "no budget left after reference runs"
-    },
-    {
-     "id": "pretraining",
-     "reason": "no budget left after reference runs"
+     "reason": "cost 12 (6 seeds) exceeds remaining budget 10"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 40; no ablation can be interpreted without the A and B reference runs.",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining, train_size.",
+    "culprit": "metric",
     "untested": [
-     "metric",
-     "train_size",
-     "label_noise",
-     "pretraining"
+     "pretraining",
+     "train_size"
     ],
-    "effectA": null,
-    "effectB": null,
-    "gap": null,
-    "ablations": []
+    "interaction": null,
+    "effectA": {
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
+    },
+    "effectB": {
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
+    },
+    "gap": {
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
+    },
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     }
+    ],
+    "pairs": []
    }
   },
   "45": {
    "budget": 45,
-   "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 45; no ablation can be interpreted without the A and B reference runs",
-   "spent": 0.0,
-   "runs": [],
-   "skipped": [
+   "status": "ok",
+   "note": "",
+   "spent": 42.0,
+   "runs": [
     {
-     "id": "metric",
-     "reason": "no budget left after reference runs"
+     "label": "A",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
     },
     {
-     "id": "train_size",
-     "reason": "no budget left after reference runs"
+     "label": "B",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
     },
     {
-     "id": "label_noise",
-     "reason": "no budget left after reference runs"
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
     },
     {
-     "id": "pretraining",
-     "reason": "no budget left after reference runs"
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
     }
    ],
+   "skipped": [
+    {
+     "id": "pretraining",
+     "reason": "cannot be reproduced by the offline toy (no param)"
+    }
+   ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 45; no ablation can be interpreted without the A and B reference runs.",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
+    "culprit": "metric",
     "untested": [
-     "metric",
-     "train_size",
-     "label_noise",
      "pretraining"
     ],
-    "effectA": null,
-    "effectB": null,
-    "gap": null,
-    "ablations": []
+    "interaction": null,
+    "effectA": {
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
+    },
+    "effectB": {
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
+    },
+    "gap": {
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
+    },
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
+     }
+    ],
+    "pairs": []
    }
   },
   "50": {
    "budget": 50,
-   "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 50; no ablation can be interpreted without the A and B reference runs",
-   "spent": 0.0,
-   "runs": [],
-   "skipped": [
+   "status": "ok",
+   "note": "",
+   "spent": 42.0,
+   "runs": [
     {
-     "id": "metric",
-     "reason": "no budget left after reference runs"
+     "label": "A",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
     },
     {
-     "id": "train_size",
-     "reason": "no budget left after reference runs"
+     "label": "B",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
     },
     {
-     "id": "label_noise",
-     "reason": "no budget left after reference runs"
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
     },
     {
-     "id": "pretraining",
-     "reason": "no budget left after reference runs"
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
     }
    ],
+   "skipped": [
+    {
+     "id": "pretraining",
+     "reason": "cannot be reproduced by the offline toy (no param)"
+    }
+   ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 50; no ablation can be interpreted without the A and B reference runs.",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
+    "culprit": "metric",
     "untested": [
-     "metric",
-     "train_size",
-     "label_noise",
      "pretraining"
     ],
-    "effectA": null,
-    "effectB": null,
-    "gap": null,
-    "ablations": []
+    "interaction": null,
+    "effectA": {
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
+    },
+    "effectB": {
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
+    },
+    "gap": {
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
+    },
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
+     }
+    ],
+    "pairs": []
    }
   },
   "55": {
    "budget": 55,
-   "status": "too_expensive",
-   "note": "reproducing both papers needs 60 but budget is 55; no ablation can be interpreted without the A and B reference runs",
-   "spent": 0.0,
-   "runs": [],
-   "skipped": [
+   "status": "ok",
+   "note": "",
+   "spent": 42.0,
+   "runs": [
     {
-     "id": "metric",
-     "reason": "no budget left after reference runs"
+     "label": "A",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
     },
     {
-     "id": "train_size",
-     "reason": "no budget left after reference runs"
+     "label": "B",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
     },
     {
-     "id": "label_noise",
-     "reason": "no budget left after reference runs"
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
     },
     {
-     "id": "pretraining",
-     "reason": "no budget left after reference runs"
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
     }
    ],
+   "skipped": [
+    {
+     "id": "pretraining",
+     "reason": "cannot be reproduced by the offline toy (no param)"
+    }
+   ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: reproducing both papers needs 60 but budget is 55; no ablation can be interpreted without the A and B reference runs.",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
+    "culprit": "metric",
     "untested": [
-     "metric",
-     "train_size",
-     "label_noise",
      "pretraining"
     ],
-    "effectA": null,
-    "effectB": null,
-    "gap": null,
-    "ablations": []
+    "interaction": null,
+    "effectA": {
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
+    },
+    "effectB": {
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
+    },
+    "gap": {
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
+    },
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
+     }
+    ],
+    "pairs": []
    }
   },
   "60": {
    "budget": 60,
    "status": "ok",
    "note": "",
-   "spent": 60.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -567,13 +1216,50 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
       "imbalance": 0.1,
       "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
      }
     }
    ],
@@ -581,61 +1267,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "metric",
-     "reason": "cost 20 exceeds remaining budget 0"
-    },
-    {
-     "id": "label_noise",
-     "reason": "cost 20 exceeds remaining budget 0"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 0"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: no tested single difference explains the gap, and untested ones remain (pretraining: cannot be reproduced by the offline toy (no param); metric: cost 20 exceeds remaining budget 0; label_noise: cost 20 exceeds remaining budget 0; train_size: cost 40 exceeds remaining budget 0). Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592].",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
+    "culprit": "metric",
     "untested": [
-     "pretraining",
-     "metric",
-     "label_noise",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
-    "ablations": []
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
+     }
+    ],
+    "pairs": []
    }
   },
   "65": {
    "budget": 65,
    "status": "ok",
    "note": "",
-   "spent": 60.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -645,13 +1351,50 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
       "imbalance": 0.1,
       "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
      }
     }
    ],
@@ -659,61 +1402,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "metric",
-     "reason": "cost 20 exceeds remaining budget 5"
-    },
-    {
-     "id": "label_noise",
-     "reason": "cost 20 exceeds remaining budget 5"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 5"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: no tested single difference explains the gap, and untested ones remain (pretraining: cannot be reproduced by the offline toy (no param); metric: cost 20 exceeds remaining budget 5; label_noise: cost 20 exceeds remaining budget 5; train_size: cost 40 exceeds remaining budget 5). Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592].",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
+    "culprit": "metric",
     "untested": [
-     "pretraining",
-     "metric",
-     "label_noise",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
-    "ablations": []
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
+     }
+    ],
+    "pairs": []
    }
   },
   "70": {
    "budget": 70,
    "status": "ok",
    "note": "",
-   "spent": 60.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -723,13 +1486,50 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
       "imbalance": 0.1,
       "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
      }
     }
    ],
@@ -737,61 +1537,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "metric",
-     "reason": "cost 20 exceeds remaining budget 10"
-    },
-    {
-     "id": "label_noise",
-     "reason": "cost 20 exceeds remaining budget 10"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 10"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: no tested single difference explains the gap, and untested ones remain (pretraining: cannot be reproduced by the offline toy (no param); metric: cost 20 exceeds remaining budget 10; label_noise: cost 20 exceeds remaining budget 10; train_size: cost 40 exceeds remaining budget 10). Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592].",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
+    "culprit": "metric",
     "untested": [
-     "pretraining",
-     "metric",
-     "label_noise",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
-    "ablations": []
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
+     }
+    ],
+    "pairs": []
    }
   },
   "75": {
    "budget": 75,
    "status": "ok",
    "note": "",
-   "spent": 60.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -801,13 +1621,50 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
       "imbalance": 0.1,
       "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:metric",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
      }
     }
    ],
@@ -815,61 +1672,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "metric",
-     "reason": "cost 20 exceeds remaining budget 15"
-    },
-    {
-     "id": "label_noise",
-     "reason": "cost 20 exceeds remaining budget 15"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 15"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
-    "kind": "too_expensive",
-    "summary": "Too expensive to settle: no tested single difference explains the gap, and untested ones remain (pretraining: cannot be reproduced by the offline toy (no param); metric: cost 20 exceeds remaining budget 15; label_noise: cost 20 exceeds remaining budget 15; train_size: cost 40 exceeds remaining budget 15). Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592].",
-    "culprit": null,
+    "kind": "settled",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
+    "culprit": "metric",
     "untested": [
-     "pretraining",
-     "metric",
-     "label_noise",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
-    "ablations": []
+    "ablations": [
+     {
+      "id": "metric",
+      "shift": {
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
+      },
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
+     }
+    ],
+    "pairs": []
    }
   },
   "80": {
    "budget": 80,
    "status": "ok",
    "note": "",
-   "spent": 80.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -879,8 +1756,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -890,13 +1768,38 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
      }
     }
    ],
@@ -904,67 +1807,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "label_noise",
-     "reason": "cost 20 exceeds remaining budget 0"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 0"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, label_noise, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "label_noise",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "85": {
    "budget": 85,
    "status": "ok",
    "note": "",
-   "spent": 80.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -974,8 +1891,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -985,13 +1903,38 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
      }
     }
    ],
@@ -999,67 +1942,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "label_noise",
-     "reason": "cost 20 exceeds remaining budget 5"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 5"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, label_noise, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "label_noise",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "90": {
    "budget": 90,
    "status": "ok",
    "note": "",
-   "spent": 80.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1069,8 +2026,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1080,13 +2038,38 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
      }
     }
    ],
@@ -1094,67 +2077,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "label_noise",
-     "reason": "cost 20 exceeds remaining budget 10"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 10"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, label_noise, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "label_noise",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "95": {
    "budget": 95,
    "status": "ok",
    "note": "",
-   "spent": 80.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1164,8 +2161,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1175,13 +2173,38 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "accuracy"
+     }
+    },
+    {
+     "label": "ablate:label_noise",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
+     "config": {
+      "n_train": 2000,
+      "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
      }
     }
    ],
@@ -1189,67 +2212,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "label_noise",
-     "reason": "cost 20 exceeds remaining budget 15"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 15"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, label_noise, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "label_noise",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
+     },
+     {
+      "id": "label_noise",
+      "shift": {
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
+      },
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "100": {
    "budget": 100,
    "status": "ok",
    "note": "",
-   "spent": 100.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1259,8 +2296,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1270,8 +2308,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1281,11 +2320,24 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "balanced_accuracy"
      }
@@ -1295,72 +2347,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 0"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "105": {
    "budget": 105,
    "status": "ok",
    "note": "",
-   "spent": 100.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1370,8 +2431,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1381,8 +2443,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1392,11 +2455,24 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "balanced_accuracy"
      }
@@ -1406,72 +2482,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 5"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "110": {
    "budget": 110,
    "status": "ok",
    "note": "",
-   "spent": 100.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1481,8 +2566,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1492,8 +2578,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1503,11 +2590,24 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "balanced_accuracy"
      }
@@ -1517,72 +2617,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 10"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "115": {
    "budget": 115,
    "status": "ok",
    "note": "",
-   "spent": 100.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1592,8 +2701,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1603,8 +2713,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1614,11 +2725,24 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "balanced_accuracy"
      }
@@ -1628,72 +2752,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 15"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "120": {
    "budget": 120,
    "status": "ok",
    "note": "",
-   "spent": 100.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1703,8 +2836,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1714,8 +2848,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1725,11 +2860,24 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "balanced_accuracy"
      }
@@ -1739,72 +2887,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 20"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "125": {
    "budget": 125,
    "status": "ok",
    "note": "",
-   "spent": 100.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1814,8 +2971,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1825,8 +2983,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1836,11 +2995,24 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "balanced_accuracy"
      }
@@ -1850,72 +3022,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 25"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "130": {
    "budget": 130,
    "status": "ok",
    "note": "",
-   "spent": 100.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1925,8 +3106,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -1936,8 +3118,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -1947,11 +3130,24 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "balanced_accuracy"
      }
@@ -1961,72 +3157,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 30"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "135": {
    "budget": 135,
    "status": "ok",
    "note": "",
-   "spent": 100.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2036,8 +3241,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -2047,8 +3253,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2058,11 +3265,24 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
+      "imbalance": 0.1,
+      "metric": "balanced_accuracy"
+     }
+    },
+    {
+     "label": "ablate:train_size",
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
+     "config": {
+      "n_train": 100,
+      "label_noise": 0.0,
       "imbalance": 0.1,
       "metric": "balanced_accuracy"
      }
@@ -2072,72 +3292,81 @@ window.REFEREE_DATA = {
     {
      "id": "pretraining",
      "reason": "cannot be reproduced by the offline toy (no param)"
-    },
-    {
-     "id": "train_size",
-     "reason": "cost 40 exceeds remaining budget 35"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining, train_size.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
-     "pretraining",
-     "train_size"
+     "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
+     },
+     {
+      "id": "train_size",
+      "shift": {
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
+      },
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "140": {
    "budget": 140,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2147,8 +3376,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -2158,8 +3388,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2169,8 +3400,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -2180,8 +3412,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -2196,75 +3429,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "145": {
    "budget": 145,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2274,8 +3511,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -2285,8 +3523,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2296,8 +3535,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -2307,8 +3547,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -2323,75 +3564,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "150": {
    "budget": 150,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2401,8 +3646,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -2412,8 +3658,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2423,8 +3670,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -2434,8 +3682,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -2450,75 +3699,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "155": {
    "budget": 155,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2528,8 +3781,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -2539,8 +3793,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2550,8 +3805,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -2561,8 +3817,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -2577,75 +3834,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "160": {
    "budget": 160,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2655,8 +3916,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -2666,8 +3928,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2677,8 +3940,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -2688,8 +3952,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -2704,75 +3969,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "165": {
    "budget": 165,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2782,8 +4051,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -2793,8 +4063,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2804,8 +4075,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -2815,8 +4087,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -2831,75 +4104,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "170": {
    "budget": 170,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2909,8 +4186,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -2920,8 +4198,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -2931,8 +4210,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -2942,8 +4222,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -2958,75 +4239,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "175": {
    "budget": 175,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3036,8 +4321,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -3047,8 +4333,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3058,8 +4345,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -3069,8 +4357,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -3085,75 +4374,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "180": {
    "budget": 180,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3163,8 +4456,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -3174,8 +4468,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3185,8 +4480,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -3196,8 +4492,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -3212,75 +4509,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "185": {
    "budget": 185,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3290,8 +4591,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -3301,8 +4603,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3312,8 +4615,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -3323,8 +4627,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -3339,75 +4644,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "190": {
    "budget": 190,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3417,8 +4726,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -3428,8 +4738,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3439,8 +4750,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -3450,8 +4762,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -3466,75 +4779,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "195": {
    "budget": 195,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3544,8 +4861,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -3555,8 +4873,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3566,8 +4885,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -3577,8 +4897,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -3593,75 +4914,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "200": {
    "budget": 200,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3671,8 +4996,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -3682,8 +5008,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3693,8 +5020,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -3704,8 +5032,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -3720,75 +5049,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "205": {
    "budget": 205,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3798,8 +5131,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -3809,8 +5143,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3820,8 +5155,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -3831,8 +5167,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -3847,75 +5184,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "210": {
    "budget": 210,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3925,8 +5266,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -3936,8 +5278,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -3947,8 +5290,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -3958,8 +5302,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -3974,75 +5319,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "215": {
    "budget": 215,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -4052,8 +5401,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -4063,8 +5413,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -4074,8 +5425,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -4085,8 +5437,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -4101,75 +5454,79 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   },
   "220": {
    "budget": 220,
    "status": "ok",
    "note": "",
-   "spent": 140.0,
+   "spent": 42.0,
    "runs": [
     {
      "label": "A",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -4179,8 +5536,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "B",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.1,
@@ -4190,8 +5548,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:metric",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.0,
@@ -4201,8 +5560,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:label_noise",
-     "seeds": 20,
-     "cost": 20.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 6.0,
      "config": {
       "n_train": 2000,
       "label_noise": 0.1,
@@ -4212,8 +5572,9 @@ window.REFEREE_DATA = {
     },
     {
      "label": "ablate:train_size",
-     "seeds": 20,
-     "cost": 40.0,
+     "seeds": 6,
+     "maxSeeds": 20,
+     "cost": 12.0,
      "config": {
       "n_train": 100,
       "label_noise": 0.0,
@@ -4228,63 +5589,66 @@ window.REFEREE_DATA = {
      "reason": "cannot be reproduced by the offline toy (no param)"
     }
    ],
+   "pairSkipped": [],
    "verdict": {
     "kind": "settled",
-    "summary": "Settled: flipping only 'metric' moves the effect by -0.3057 [-0.3146, -0.2969], about 80% of the gap. Reference effects: A +0.1689 [+0.1604, +0.1775], B -0.2153 [-0.2394, -0.1912]; gap -0.3842 [-0.4093, -0.3592]. Caveat: untested differences: pretraining.",
+    "summary": "Settled: flipping only 'metric' moves the effect by -0.2987 [-0.3234, -0.2739], about 76% of the gap. Reference effects: A +0.1626 [+0.1352, +0.1900], B -0.2313 [-0.2867, -0.1758]; gap -0.3938 [-0.4609, -0.3267]. Caveat: untested differences: pretraining.",
     "culprit": "metric",
     "untested": [
      "pretraining"
     ],
+    "interaction": null,
     "effectA": {
-     "mean": 0.16894537661258732,
-     "lo": 0.16036752705581034,
-     "hi": 0.1775232261693643,
-     "n": 20
+     "mean": 0.16257318591571715,
+     "lo": 0.1351520227811538,
+     "hi": 0.1899943490502805,
+     "n": 6
     },
     "effectB": {
-     "mean": -0.2153,
-     "lo": -0.2393854975126672,
-     "hi": -0.1912145024873328,
-     "n": 20
+     "mean": -0.23125000000000004,
+     "lo": -0.28665216674632416,
+     "hi": -0.17584783325367595,
+     "n": 6
     },
     "gap": {
-     "mean": -0.38424537661258734,
-     "lo": -0.40926197974103123,
-     "hi": -0.35922877348414345,
-     "n": 20
+     "mean": -0.39382318591571713,
+     "lo": -0.4609235769665555,
+     "hi": -0.32672279486487876,
+     "n": 6
     },
     "ablations": [
      {
       "id": "metric",
       "shift": {
-       "mean": -0.3057328766125873,
-       "lo": -0.31457291834461465,
-       "hi": -0.29689283488055995,
-       "n": 20
+       "mean": -0.2986565192490505,
+       "lo": -0.3234030150671127,
+       "hi": -0.2739100234309883,
+       "n": 6
       },
-      "fraction": 0.7956709311842685
+      "fraction": 0.7583517932155639
      },
      {
       "id": "label_noise",
       "shift": {
-       "mean": 0.010112053745008103,
-       "lo": 0.0011438639080289456,
-       "hi": 0.01908024358198726,
-       "n": 20
+       "mean": 0.00787613805198197,
+       "lo": -0.017857651033476002,
+       "hi": 0.033609927137439946,
+       "n": 6
       },
-      "fraction": -0.026316656908544952
+      "fraction": -0.01999917306460356
      },
      {
       "id": "train_size",
       "shift": {
-       "mean": 0.004579296291315954,
-       "lo": -0.016623608042385697,
-       "hi": 0.025782200625017605,
-       "n": 20
+       "mean": 0.018353367263624593,
+       "lo": -0.025339936555808313,
+       "hi": 0.0620466710830575,
+       "n": 6
       },
-      "fraction": -0.01191763537062151
+      "fraction": -0.04660306431920551
      }
-    ]
+    ],
+    "pairs": []
    }
   }
  }

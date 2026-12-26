@@ -4,7 +4,7 @@ import argparse, json, sys
 from pathlib import Path
 from .table import load, TableError
 from .designer import design
-from .pipeline import referee
+from .pipeline import run_all
 from .sandbox import SandboxError
 
 DEMO = Path(__file__).resolve().parent.parent / "examples" / "disagreement.json"
@@ -21,11 +21,11 @@ def _show_table(t):
 
 
 def _show_plan(p):
-    print(f"Plan: status={p.status} cost={p.total_cost:g}/{p.budget:g}")
+    print(f"Plan: status={p.status} committed={p.total_cost:g}/{p.budget:g} (adaptive: runs stop early when decisive)")
     if p.note:
         print(f"  {p.note}")
     for r in p.runs:
-        print(f"  run {r.label:<22} seeds={r.seeds} cost={r.cost:g}")
+        print(f"  run {r.label:<22} seeds={r.min_seeds}..{r.seeds} cost={r.min_seeds * r.unit_cost:g}..{r.cost:g}")
     for i, why in p.skipped:
         print(f"  skip {i}: {why}")
 
@@ -51,16 +51,23 @@ def main(argv=None) -> int:
         elif a.cmd == "design":
             _show_plan(design(t, a.budget))
         else:
-            plan, res, v = referee(t, a.budget, getattr(a, "timeout", 10.0))
+            o = run_all(t, a.budget, timeout=getattr(a, "timeout", 10.0))
+            plan, res, v = o.plan, o.results, o.verdict
             if getattr(a, "json", False):
                 print(json.dumps({"verdict": v.kind, "summary": v.summary, "culprit": v.culprit,
-                                  "cost": plan.total_cost,
+                                  "cost": o.spent,
+                                  "seeds": {k: len(x) for k, x in res.items()},
+                                  "interaction": v.interaction,
                                   "ablations": [{"id": i, "shift": [s.mean, s.lo, s.hi], "fraction": f}
-                                                for i, s, f in v.ablations]}, indent=2))
+                                                for i, s, f in v.ablations + v.pairs]}, indent=2))
             else:
                 _show_table(t); print(); _show_plan(plan); print()
-                for i, s, f in v.ablations:
-                    print(f"  ablate {i:<14} shift {s}  explains {f:.0%}")
+                print(f"spent {o.spent:g}/{plan.budget:g}; seeds used: "
+                      + ", ".join(f"{k.replace('ablate:', '')}={len(x)}" for k, x in res.items()))
+                for i, s, f in v.ablations + v.pairs:
+                    print(f"  ablate {i:<18} shift {s}  explains {f:.0%}")
+                for i, why in o.pair_skipped:
+                    print(f"  skip pair {i}: {why}")
                 print(f"\nVERDICT [{v.kind}]: {v.summary}")
     except (TableError, SandboxError, OSError, json.JSONDecodeError) as e:
         print(f"error: {e}", file=sys.stderr)

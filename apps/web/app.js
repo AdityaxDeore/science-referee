@@ -143,7 +143,9 @@
   /* ---------- plan ---------- */
   function runName(label) {
     if (label === "A" || label === "B") return "Rerun paper " + label;
-    var id = label.replace("ablate:", ""); return "Flip only: " + (diffById[id] ? diffById[id].name : id);
+    var id = label.replace("ablate:", "");
+    if (id.indexOf("+") > -1) return "Flip both: " + id.split("+").map(function (i) { return diffById[i] ? diffById[i].name : i; }).join(" + ");
+    return "Flip only: " + (diffById[id] ? diffById[id].name : id);
   }
   function renderPlan(sc) {
     var meter = clear($("meter")), runs = clear($("runs"));
@@ -234,7 +236,7 @@
   }
 
   /* ---------- verdict ---------- */
-  var KIND = { settled: "Settled", too_expensive: "Too expensive to settle", ambiguous: "Ambiguous", unexplained: "Unexplained", not_reproduced: "Not reproduced" };
+  var KIND = { settled: "Settled", too_expensive: "Too expensive to settle", ambiguous: "Ambiguous", unexplained: "Unexplained", interaction: "Interaction", not_reproduced: "Not reproduced" };
   var lastKind = null;
   function renderVerdict(sc) {
     var v = sc.verdict, p = $("vpanel"), left = h("div"), right = h("div");

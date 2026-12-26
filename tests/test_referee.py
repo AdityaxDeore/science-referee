@@ -43,9 +43,10 @@ class DesignerTests(unittest.TestCase):
 
     def test_budget_drops_ablations(self):
         t = table.parse(RAW)
-        p = designer.design(t, budget=100)   # refs cost 60, room for 2 cheap ablations
-        self.assertEqual(p.status, "ok"); self.assertLessEqual(p.total_cost, 100)
+        p = designer.design(t, budget=30)   # refs need 18 at min seeds, room for 2 cheap ablations
+        self.assertEqual(p.status, "ok"); self.assertLessEqual(p.total_cost, 30)
         self.assertLess(len(p.runs), 5)
+        self.assertIn("train_size", [s[0] for s in p.skipped])
 
     def test_too_expensive(self):
         self.assertEqual(designer.design(table.parse(RAW), budget=10).status, "too_expensive")

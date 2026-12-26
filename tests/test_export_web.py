@@ -17,10 +17,14 @@ class ExportWeb(unittest.TestCase):
         sc = d["scenarios"]
         self.assertEqual(sc["0"]["verdict"]["kind"], "too_expensive")
         self.assertEqual(sc["0"]["runs"], [])
-        self.assertEqual(sc["60"]["verdict"]["kind"], "too_expensive")   # references only
-        self.assertEqual(len(sc["60"]["runs"]), 2)
-        self.assertEqual(sc["80"]["verdict"]["kind"], "settled")
-        self.assertEqual(sc["80"]["verdict"]["culprit"], "metric")
+        self.assertEqual(sc["20"]["verdict"]["kind"], "too_expensive")   # references only (18 at min seeds)
+        self.assertEqual(len(sc["20"]["runs"]), 2)
+        self.assertEqual(sc["30"]["verdict"]["kind"], "settled")
+        self.assertEqual(sc["30"]["verdict"]["culprit"], "metric")
+        for s in sc.values():                                            # budget respected everywhere
+            self.assertLessEqual(s["spent"], s["budget"])
+            self.assertTrue(all(r["seeds"] <= r["maxSeeds"] for r in s["runs"]))
+        self.assertTrue(all("pairs" in s["verdict"] for s in sc.values()))
         top = sc[str(d["budgetMax"])]["verdict"]
         self.assertIn("pretraining", top["untested"])                    # never testable
         m = [a for a in top["ablations"] if a["id"] == "metric"][0]["shift"]
