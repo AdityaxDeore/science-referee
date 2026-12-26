@@ -1,0 +1,19 @@
+{
+  "title": "Does midpoint thresholding beat prior-aware thresholding?",
+  "toy": "reweight.py",
+  "budget": 300,
+  "seeds": 20,
+  "base_run_cost": 1,
+  "papers": {
+    "A": {"claim": "Midpoint thresholding clearly beats prior-aware thresholding (positive effect).",
+          "config": {"n_train": 2000, "label_noise": 0.0, "imbalance": 0.1, "metric": "balanced_accuracy"}},
+    "B": {"claim": "Midpoint thresholding is worse than prior-aware thresholding (negative effect).",
+          "config": {"n_train": 100, "label_noise": 0.1, "imbalance": 0.1, "metric": "accuracy"}}
+  },
+  "differences": [
+    {"id": "metric", "category": "scoring", "name": "Evaluation metric", "a": "balanced_accuracy", "b": "accuracy", "param": "metric", "cost": 0, "prior": 0.3},
+    {"id": "train_size", "category": "data", "name": "Training set size", "a": 2000, "b": 100, "param": "n_train", "cost": 1, "prior": 0.3},
+    {"id": "label_noise", "category": "data", "name": "Train label noise", "a": 0.0, "b": 0.1, "param": "label_noise", "cost": 0, "prior": 0.2},
+    {"id": "pretraining", "category": "settings", "name": "Pretraining corpus (1e9 tokens)", "a": "corpus-1", "b": "corpus-2", "param": null, "cost": 5000, "prior": 0.2}
+  ]
+}
