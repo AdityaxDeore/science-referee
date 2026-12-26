@@ -25,6 +25,11 @@ class ExportWeb(unittest.TestCase):
             self.assertLessEqual(s["spent"], s["budget"])
             self.assertTrue(all(r["seeds"] <= r["maxSeeds"] for r in s["runs"]))
         self.assertTrue(all("pairs" in s["verdict"] for s in sc.values()))
+        self.assertLess(d["budgetMax"], d["worstCaseBudget"])            # slider ends where adaptive stopping settles
+        self.assertEqual(max(int(k) for k in sc), d["budgetMax"])
+        self.assertEqual(d["budgetMax"], 45)
+        prev = sc[str(d["budgetMax"] - 5)]
+        self.assertNotEqual(prev["spent"], sc[str(d["budgetMax"])]["spent"])   # max is the first plateau point
         top = sc[str(d["budgetMax"])]["verdict"]
         self.assertIn("pretraining", top["untested"])                    # never testable
         m = [a for a in top["ablations"] if a["id"] == "metric"][0]["shift"]

@@ -3,7 +3,7 @@
   "use strict";
   var D = window.REFEREE_DATA;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var state = { budget: 100, cat: "all", untested: false, open: {} };
+  var state = { budget: D.budgetMax, cat: "all", untested: false, open: {} };
   var $ = function (id) { return document.getElementById(id); };
 
   function h(tag, attrs, kids) {
@@ -163,7 +163,7 @@
       var rest = sc.budget - sc.spent;
       if (rest > 0) meter.appendChild(h("div", { class: "seg", style: "flex:" + (rest / sc.budget) + " 1 0;background:transparent;color:var(--dim)", text: rest >= sc.budget * 0.08 ? rest + " unspent" : "" }));
     }
-    meter.parentNode.insertBefore(h("div", { class: "meter-legend", id: "meter-legend" }, [h("span", { text: "Spent " + sc.spent + " of " + sc.budget }), h("span", { text: "Settling the case here costs " + (D.scenarios[minSettle].spent) + "; testing every reproducible flip costs " + D.fullCost })]), meter.nextSibling);
+    meter.parentNode.insertBefore(h("div", { class: "meter-legend", id: "meter-legend" }, [h("span", { text: "Spent " + sc.spent + " of " + sc.budget }), h("span", { text: "Settling the case here costs " + (D.scenarios[minSettle].spent) + "; testing every reproducible flip costs " + sc.spent + " here, at most " + D.fullCost + " if no run stops early" })]), meter.nextSibling);
     sc.runs.forEach(function (r, i) {
       runs.appendChild(h("li", { class: "run" }, [h("span", { class: "n", text: "Step " + (i + 1) }), h("b", { text: runName(r.label) }), h("span", { text: r.seeds + " seeds \u00b7 cost " + r.cost })]));
     });
@@ -221,6 +221,12 @@
         addTable("Flip: " + d.name, null);
       }
     });
+    (v.pairs || []).forEach(function (q) {
+      var nm = q.id.split("+").map(function (i) { return diffById[i] ? diffById[i].name.toLowerCase() : i; }).join(" + ");
+      var isInt = v.interaction && v.interaction.join("+") === q.id;
+      chart.appendChild(crow("Flip " + nm, pct(q.fraction) + " of the gap" + (isInt ? " \u00b7 the interaction" : ""), est(q.shift, isInt ? "var(--ok)" : "#c9c6be", "Flip " + nm, v.gap.mean)));
+      addTable("Flip: " + nm, q.shift, q.fraction);
+    });
     chart.appendChild(tip);
     function show(e) {
       var t = e.currentTarget, r = t.getBoundingClientRect(), cr = chart.getBoundingClientRect();
@@ -252,6 +258,13 @@
       else { head = "Both papers reproduce, but the cause is untested"; big = String(minSettle); bigl = "units to test the leading suspect. You have " + sc.budget + "."; }
       btn = h("button", { type: "button", class: "btn", text: "Raise budget to " + minSettle + " to settle it" });
       btn.addEventListener("click", function () { setBudget(minSettle); $("budget").focus(); });
+    } else if (v.kind === "interaction" && v.interaction) {
+      var pr = v.pairs.filter(function (q) { return q.id === v.interaction.join("+"); })[0];
+      var nm = v.interaction.map(function (i) { return diffById[i].name; });
+      head = nm[0] + " and " + nm[1] + " only matter together";
+      left.appendChild(h("p", { class: "pairtag", text: "Neither flipped alone explains the gap." }));
+      big = pr ? pct(pr.fraction) : "\u2014";
+      bigl = pr ? "of the gap moves when both change at once: " + fmt(pr.shift.mean) + ", 95% CI " + fmt(pr.shift.lo) + " to " + fmt(pr.shift.hi) + "." : "of the gap moves when both change at once.";
     } else { head = KIND[v.kind]; big = v.gap ? fmt(v.gap.mean) : "\u2014"; bigl = "gap between the papers."; }
     left.appendChild(h("h3", { text: head }));
     left.appendChild(h("p", { class: "why", text: v.summary }));

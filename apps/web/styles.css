@@ -58,7 +58,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(.94)}
 .tick::before{content:"";position:absolute;left:50%;top:0;width:1px;height:8px;background:var(--line2)}
 .tick:hover{color:var(--ink);transform:translateX(-50%) translateY(-1px)}
 .tick:active{transform:translateX(-50%) scale(.96)}
-.tick span{display:block;font:400 .66rem var(--sans);color:var(--dim)}
+.tick span{display:block;white-space:nowrap;font:400 .66rem var(--sans);color:var(--dim)}
 .help{font-size:.82rem;color:var(--dim);margin-top:4px}
 
 /* courtroom */
@@ -170,6 +170,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(.94)}
 /* verdict */
 .vpanel{margin-top:24px;border-radius:var(--r);border:1px solid var(--line2);background:var(--card);padding:32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;position:relative;overflow:hidden;--vc:var(--ok)}
 .vpanel[data-kind=too_expensive]{--vc:var(--bad)}
+.vpanel[data-kind=interaction]{--vc:var(--ok)}
+.vpanel .pairtag{font:500 .78rem var(--mono);color:var(--vc);margin:-6px 0 12px}
 .vpanel[data-kind=ambiguous],.vpanel[data-kind=unexplained],.vpanel[data-kind=not_reproduced]{--vc:var(--flag)}
 .vpanel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--vc)}
 .vpanel.flip{animation:stamp .5s var(--ease)}

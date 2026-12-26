@@ -17,6 +17,10 @@ def est(e):
     return {"mean": e.mean, "lo": e.lo, "hi": e.hi, "n": e.n}
 
 
+def scenarios_int(sc):
+    return {int(k) for k in sc}
+
+
 def main(argv):
     src = Path(argv[1]) if len(argv) > 1 else ROOT / "examples" / "disagreement.json"
     out = Path(argv[2]) if len(argv) > 2 else ROOT / "apps" / "web" / "data.js"
@@ -54,8 +58,17 @@ def main(argv):
                 "pairs": [{"id": i, "shift": est(s), "fraction": f} for i, s, f in v.pairs],
             },
         }
+    # Adaptive stopping means spend plateaus long before the worst case (every run at the seed cap).
+    # Slider max = first budget from which nothing the UI shows changes any more.
+    def sig(sc):
+        return json.dumps({k: v for k, v in sc.items() if k not in ("budget", "note")}, sort_keys=True)
+    keys = sorted(int(k) for k in scenarios)
+    settle = keys[-1]
+    while settle - 5 in scenarios_int(scenarios) and sig(scenarios[str(settle - 5)]) == sig(scenarios[str(keys[-1])]):
+        settle -= 5
+    scenarios = {k: v for k, v in scenarios.items() if int(k) <= settle}
     data = {
-        "title": t.title, "budgetDefault": t.budget, "budgetMax": top, "seeds": t.seeds,
+        "title": t.title, "budgetDefault": t.budget, "budgetMax": settle, "worstCaseBudget": top, "seeds": t.seeds,
         "fullCost": max_need,
         "papers": {k: {"claim": p.claim, "config": p.config} for k, p in t.papers.items()},
         "differences": [{"id": d.id, "category": d.category, "name": d.name, "a": d.a, "b": d.b,
