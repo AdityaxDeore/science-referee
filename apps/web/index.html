@@ -16,6 +16,7 @@
 <a class="skip" href="#verdict">Skip to verdict</a>
 
 <header class="top" data-enter>
+  <i class="progress" id="progress" aria-hidden="true"></i>
   <div class="wrap top-row">
     <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M6 24l10-16 10 16z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
     <span class="brand">Science Referee</span>
@@ -24,23 +25,44 @@
 </header>
 
 <main>
-  <section class="hero wrap" aria-labelledby="case-title" data-enter>
-    <p class="eyebrow">The case</p>
-    <h1 id="case-title">Loading case…</h1>
-    <p class="lede" id="lede"></p>
+  <section class="hero wrap" aria-labelledby="case-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">The case</p>
+        <h1 id="case-title">Loading case…</h1>
+        <p class="lede" id="lede"></p>
 
-    <div class="control" role="group" aria-labelledby="budget-label">
-      <div class="control-head">
-        <label id="budget-label" for="budget">Compute budget</label>
-        <output id="budget-out" for="budget" class="mono"></output>
+        <div class="control" id="control" role="group" aria-labelledby="budget-label">
+          <div class="control-head">
+            <label id="budget-label" for="budget">Compute budget</label>
+            <output id="budget-out" for="budget" class="mono"></output>
+          </div>
+          <input id="budget" type="range" min="0" max="45" step="5" value="45" aria-describedby="budget-help">
+          <div class="ticks" id="ticks" aria-label="Jump to a budget"></div>
+          <p id="budget-help" class="help">Drag to see what each budget buys. Cost is in abstract units: seeds × (base run + difference).</p>
+        </div>
       </div>
-      <input id="budget" type="range" min="0" max="45" step="5" value="100" aria-describedby="budget-help">
-      <div class="ticks" id="ticks" aria-label="Jump to a budget"></div>
-      <p id="budget-help" class="help">Drag to see what each budget buys. Cost is in abstract units: seeds × (base run + difference).</p>
+
+      <figure class="scale" id="scale" role="img" aria-label="">
+        <div class="stage" id="stage">
+          <div class="rig" id="rig">
+            <span class="plate" aria-hidden="true"></span>
+            <span class="post" aria-hidden="true"></span>
+            <span class="base" aria-hidden="true"></span>
+            <div class="beam" id="beam" aria-hidden="true">
+              <span class="bar"></span>
+              <span class="pivot"></span>
+              <div class="hang hang-a"><svg viewBox="0 0 120 112" aria-hidden="true"><path class="cord" d="M60 0L8 78M60 0L112 78"/><path class="dish" d="M2 78h116c0 18-26 30-58 30S2 96 2 78z"/></svg><b class="mono" id="sc-a">A</b></div>
+              <div class="hang hang-b"><svg viewBox="0 0 120 112" aria-hidden="true"><path class="cord" d="M60 0L8 78M60 0L112 78"/><path class="dish" d="M2 78h116c0 18-26 30-58 30S2 96 2 78z"/></svg><b class="mono" id="sc-b">B</b></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="readout" aria-hidden="true"><span id="sc-title"></span><span id="sc-sub"></span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="court wrap" aria-labelledby="court-h">
+  <section class="court wrap rv" aria-labelledby="court-h">
     <h2 id="court-h">Two papers, two verdicts</h2>
     <div class="bench">
       <article class="paper paper-a" id="paper-a" aria-labelledby="pa-h"></article>
@@ -49,7 +71,7 @@
     </div>
   </section>
 
-  <section class="diffs wrap" aria-labelledby="diff-h">
+  <section class="diffs wrap rv" aria-labelledby="diff-h">
     <div class="sec-head">
       <h2 id="diff-h">What differs</h2>
       <div class="filters" role="group" aria-label="Filter differences">
@@ -69,14 +91,14 @@
     <p class="empty" id="diff-empty" hidden>No difference matches these filters.</p>
   </section>
 
-  <section class="plan wrap" aria-labelledby="plan-h">
+  <section class="plan wrap rv" aria-labelledby="plan-h">
     <h2 id="plan-h">Ablation plan</h2>
     <p class="sub">Run each paper first, then flip one variable at a time from A to B, best information per cost first.</p>
     <div class="meter" id="meter" role="img"></div>
     <ol class="runs" id="runs"></ol>
   </section>
 
-  <section class="effects wrap" aria-labelledby="eff-h">
+  <section class="effects wrap rv" aria-labelledby="eff-h">
     <h2 id="eff-h">Effect of each flip, with 95% interval</h2>
     <p class="sub">Effect is midpoint minus prior-aware thresholding. Each ablation row is the shift from changing only that difference. The dashed line is the full gap between papers.</p>
     <div class="chart" id="chart"></div>
@@ -86,7 +108,7 @@
     </details>
   </section>
 
-  <section class="verdict wrap" id="verdict" aria-labelledby="verdict-h" tabindex="-1">
+  <section class="verdict wrap rv" id="verdict" aria-labelledby="verdict-h" tabindex="-1">
     <h2 id="verdict-h">Verdict</h2>
     <div class="vpanel" id="vpanel"></div>
   </section>
@@ -95,6 +117,15 @@
 <footer class="foot wrap">
   <p>Generated by <code>tools/export_web_data.py</code> from <code>examples/disagreement.json</code>. 20 seeds per run, paired by seed.</p>
 </footer>
+
+<aside class="dock" id="dock" aria-label="Budget and verdict" inert>
+  <div class="dock-in">
+    <label for="budget2" class="dock-l">Budget</label>
+    <input id="budget2" type="range" min="0" max="45" step="5" value="45">
+    <output id="budget2-out" for="budget2" class="mono"></output>
+    <span class="dock-v" id="dock-v"><i aria-hidden="true"></i><span></span></span>
+  </div>
+</aside>
 
 <div class="sr" id="live" role="status" aria-live="polite"></div>
 <script src="data.js"></script>

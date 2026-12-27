@@ -3,7 +3,8 @@
   "use strict";
   var D = window.REFEREE_DATA;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var state = { budget: D.budgetMax, cat: "all", untested: false, open: {} };
+  document.documentElement.classList.add("js");
+  var state = { budget: D.budgetMax, cat: "all", untested: false, open: {}, hover: null, pin: null };
   var $ = function (id) { return document.getElementById(id); };
 
   function h(tag, attrs, kids) {
@@ -55,7 +56,7 @@
     $("case-title").textContent = D.title;
     var lede = $("lede");
     lede.textContent = "Paper A and paper B ran the same comparison and reached opposite signs. Referee lists how their setups differ, tests one difference at a time inside your budget, and says so plainly when the answer costs more than you have.";
-    $("budget").max = D.budgetMax;
+    $("budget").max = D.budgetMax; $("budget2").max = D.budgetMax;
     var ticks = $("ticks"), prev = "";
     budgets.forEach(function (b) {
       var s = D.scenarios[b], key = s.status + s.runs.length;
@@ -119,12 +120,12 @@
         h("td", {}, [h("span", { class: "dcell val", "data-l": "Paper B", text: String(d.b) })]),
         h("td", {}, [h("span", { class: "dcell", "data-l": "At this budget" }, [h("span", { class: "pill " + st.k }, [h("i", { "aria-hidden": "true" }), st.short])])])
       ]);
-      btn.addEventListener("click", function () { state.open[d.id] = !state.open[d.id]; renderTable(sc); var nb = document.querySelector('[aria-controls="' + did + '"]'); if (nb) nb.focus(); });
+      btn.addEventListener("click", function () { state.open[d.id] = !state.open[d.id]; state.pin = state.open[d.id] ? d.id : (state.pin === d.id ? null : state.pin); renderTable(sc); updateScale(sc); var nb = document.querySelector('[aria-controls="' + did + '"]'); if (nb) nb.focus(); });
       [tr].forEach(function (r) {
-        r.addEventListener("mouseenter", function () { highlight(d.param, true); });
-        r.addEventListener("mouseleave", function () { highlight(d.param, false); });
-        btn.addEventListener("focus", function () { highlight(d.param, true); });
-        btn.addEventListener("blur", function () { highlight(d.param, false); });
+        r.addEventListener("mouseenter", function () { highlight(d.param, true); preview(d.id); });
+        r.addEventListener("mouseleave", function () { highlight(d.param, false); preview(null); });
+        btn.addEventListener("focus", function () { highlight(d.param, true); preview(d.id); });
+        btn.addEventListener("blur", function () { highlight(d.param, false); preview(null); });
       });
       tb.appendChild(tr);
       if (open) {
@@ -257,7 +258,7 @@
       if (sc.status !== "ok") { head = "This budget cannot even rerun the two papers"; big = String(minRefs); bigl = "units needed just to reproduce both papers. You have " + sc.budget + "."; }
       else { head = "Both papers reproduce, but the cause is untested"; big = String(minSettle); bigl = "units to test the leading suspect. You have " + sc.budget + "."; }
       btn = h("button", { type: "button", class: "btn", text: "Raise budget to " + minSettle + " to settle it" });
-      btn.addEventListener("click", function () { setBudget(minSettle); $("budget").focus(); });
+      btn.addEventListener("click", function () { setBudget(minSettle); $($("dock").classList.contains("on") ? "budget2" : "budget").focus(); });
     } else if (v.kind === "interaction" && v.interaction) {
       var pr = v.pairs.filter(function (q) { return q.id === v.interaction.join("+"); })[0];
       var nm = v.interaction.map(function (i) { return diffById[i].name; });
@@ -287,22 +288,94 @@
     lastKind = key;
   }
 
+  /* ---------- balance scale: tilt is a pure function of the data ---------- */
+  var MAXTILT = 20, span = dom[1] - dom[0];
+  function tiltFor(gapMean) { return Math.max(-MAXTILT, Math.min(MAXTILT, -gapMean / (span / 2) * 16)); }
+  var dockReady = false;
+  function preview(id) { state.hover = id; updateScale(scen(state.budget)); }
+  function updateScale(sc) {
+    var v = sc.verdict, el = $("scale"), id = state.hover || state.pin, ab = null, tilt = 0, mode = "none", title, sub;
+    if (v.effectA && v.gap) {
+      tilt = tiltFor(v.gap.mean); mode = "gap";
+      title = "Gap " + fmt(v.gap.mean);
+      sub = "Higher pan = higher measured effect. Hover a difference to see how much of the gap it closes.";
+      if (id) {
+        ab = v.ablations.filter(function (a) { return a.id === id; })[0];
+        if (ab) { tilt = tiltFor(v.gap.mean * (1 - ab.fraction)); mode = "flip"; title = "Flip only: " + diffById[id].name; sub = ab.fraction >= 0 ? "closes " + pct(ab.fraction) + " of the gap" : "widens the gap by " + pct(-ab.fraction); }
+        else if (diffById[id] && !diffById[id].param) { sub = diffById[id].name + " cannot be reproduced offline, so the beam can't show it."; }
+        else if (diffById[id]) { sub = diffById[id].name + " is not run at this budget."; }
+      }
+    } else { title = "Nothing weighed yet"; sub = "Rerunning both papers costs " + minRefs + " units. You have " + sc.budget + "."; }
+    state.flipText = mode === "flip" ? diffById[id].name + ": " + sub : null; if (dockReady) updateDock(sc);
+    el.setAttribute("data-mode", mode); el.setAttribute("data-tilt", tilt.toFixed(1));
+    $("beam").style.setProperty("--tilt", tilt.toFixed(2) + "deg");
+    $("sc-a").textContent = v.effectA ? fmt(v.effectA.mean) : "A";
+    $("sc-b").textContent = v.effectB ? fmt(v.effectB.mean) : "B";
+    $("sc-title").textContent = title; $("sc-sub").textContent = sub;
+    el.setAttribute("aria-label", v.effectA ? "Balance. Paper A effect " + fmt(v.effectA.mean) + ", paper B effect " + fmt(v.effectB.mean) + ". " + title + ". " + sub : title + ". " + sub);
+  }
+  /* pointer parallax: real depth layers, off under reduced motion */
+  (function () {
+    if (reduce) return;
+    var stage = $("stage"), rig = $("rig"), f = 0, px = 0, py = 0;
+    function apply() { f = 0; rig.style.setProperty("--ry", (px * 16).toFixed(1) + "deg"); rig.style.setProperty("--rx", (-py * 9).toFixed(1) + "deg"); }
+    stage.addEventListener("pointermove", function (e) {
+      var r = stage.getBoundingClientRect();
+      px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      rig.classList.toggle("drag", e.pointerType === "touch");
+      if (!f) f = requestAnimationFrame(apply);
+    });
+    function rest() { px = 0; py = 0; rig.classList.remove("drag"); if (!f) f = requestAnimationFrame(apply); }
+    stage.addEventListener("pointerleave", rest); stage.addEventListener("pointercancel", rest);
+  })();
+
+  /* ---------- sticky dock, progress, reveal ---------- */
+  var SHORT = { settled: "Settled", too_expensive: "Too costly", ambiguous: "Ambiguous", unexplained: "Unexplained", interaction: "Interaction", not_reproduced: "Not reproduced" };
+  function updateDock(sc) {
+    var f = state.budget / D.budgetMax, k = sc.verdict.kind, dv = $("dock-v");
+    var b2 = $("budget2"); b2.value = state.budget; b2.style.setProperty("--fill", "calc(12px + (100% - 24px) * " + f + ")");
+    b2.setAttribute("aria-valuetext", $("budget").getAttribute("aria-valuetext"));
+    $("budget2-out").textContent = String(state.budget);
+    dv.setAttribute("data-kind", state.flipText ? "flip" : k); dv.lastChild.textContent = state.flipText || SHORT[k] || k;
+  }
+  dockReady = true;
+  function setDock(on) { var d = $("dock"); d.classList.toggle("on", on); if (on) d.removeAttribute("inert"); else d.setAttribute("inert", ""); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      var e = es[es.length - 1]; setDock(!e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe($("control"));
+    var rvIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("in"); rvIO.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rv").forEach(function (n) { rvIO.observe(n); });
+  } else { document.querySelectorAll(".rv").forEach(function (n) { n.classList.add("in"); }); }
+  (function () {
+    var f = 0, bar = $("progress");
+    function paint() { f = 0; var max = document.documentElement.scrollHeight - window.innerHeight; bar.style.setProperty("--p", max > 0 ? Math.min(1, window.scrollY / max).toFixed(3) : 0); }
+    window.addEventListener("scroll", function () { if (!f) f = requestAnimationFrame(paint); }, { passive: true });
+    paint();
+  })();
+
   /* ---------- wiring ---------- */
   var raf = 0;
   function setBudget(b) { state.budget = b; $("budget").value = b; render(); }
   function render() {
     var sc = scen(state.budget), inp = $("budget");
+    if (inp.value !== String(state.budget)) inp.value = state.budget;
     var f = state.budget / D.budgetMax;
     inp.style.setProperty("--fill", "calc(12px + (100% - 24px) * " + f + ")");
     inp.setAttribute("aria-valuetext", state.budget + " units: " + (KIND[sc.verdict.kind] || sc.verdict.kind));
     var out = $("budget-out"); clear(out); out.appendChild(document.createTextNode(String(state.budget))); out.appendChild(h("small", { text: "units" }));
     if (history.replaceState) history.replaceState(null, "", "#budget=" + state.budget);
-    renderCourt(sc); renderTable(sc); renderPlan(sc); renderChart(sc); renderVerdict(sc);
+    renderCourt(sc); renderTable(sc); renderPlan(sc); renderChart(sc); renderVerdict(sc); updateScale(sc); updateDock(sc);
   }
   renderStatic();
-  $("budget").addEventListener("input", function (e) {
-    state.budget = Number(e.target.value);
-    if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); });
+  ["budget", "budget2"].forEach(function (id) {
+    $(id).addEventListener("input", function (e) {
+      state.budget = Number(e.target.value);
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); });
+    });
   });
   document.querySelectorAll(".chip").forEach(function (c) {
     c.addEventListener("click", function () {

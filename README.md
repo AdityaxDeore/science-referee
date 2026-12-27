@@ -8,7 +8,7 @@ Python 3.10+, stdlib only. No network, no keys, no install step. Run everything 
 ```
 python3 -m referee demo                  # settles: the evaluation metric explains ~76% of the gap
 python3 -m referee demo --budget 20      # "too expensive to settle"
-python3 -m unittest discover -s tests    # 49 tests
+python3 -m unittest discover -s tests    # 56 tests
 ```
 
 ## Commands
@@ -53,7 +53,7 @@ Table format: `examples/disagreement.json`. Design notes: `docs/PLAN.md`.
 python3 tools/export_web_data.py        # runs the engine over a budget sweep -> apps/web/data.js
 python3 -m http.server -d apps/web 8000 # open http://127.0.0.1:8000  (deep link: #budget=60)
 ```
-Courtroom (Paper A vs B), filterable difference table, budget slider with the plan, effect chart with 95% intervals, verdict panel. The slider shows precomputed results from `data.js`; re-run the export after changing the engine, toy or table.
+A CSS-3D balance scale (pan height = measured effect, beam tilt = the gap; hover a difference to see how much of the gap it closes), a sticky budget dock that follows you down the page, then the courtroom (Paper A vs B), filterable difference table, budget slider with the plan, effect chart with 95% intervals, verdict panel. Respects `prefers-reduced-motion` (no parallax, reveals or tilt animation; same numbers, static). No WebGL, no libraries. The slider shows precomputed results from `data.js`; re-run the export after changing the engine, toy or table.
 
 ## Paper-text front-end
 `extract` pulls each paper's claim and the toy's parameters (metric, training size, label noise, minority rate) plus "pretrained on X" (unreproducible). Every value keeps its evidence sentence (`--json`). If a claim or parameter is missing, stated twice with different values, or the papers don't differ, it **abstains** (exit 3, no table written). Try `examples/papers/paper_vague.txt` as paper B to see it abstain.
